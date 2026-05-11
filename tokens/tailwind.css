@@ -1,0 +1,37 @@
+/* Tailwind v4 — drop into your app's main stylesheet.
+   Pairs with tokens.css and exposes the system as Tailwind utilities. */
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-green: #006342;
+  --color-muted: #a3a3a3;
+
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+
+  --font-display: "Funnel Display", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-2xs: 8px;
+  --spacing-xs: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 40px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-4xl: 80px;
+  --spacing-5xl: 96px;
+  --spacing-6xl: 128px;
+
+  --text-h1: 64px;     --text-h1--line-height: 1.12; --text-h1--letter-spacing: -2px;
+  --text-h2: 48px;     --text-h2--line-height: 1.12; --text-h2--letter-spacing: -2px;
+  --text-h3: 32px;     --text-h3--line-height: 1.2;  --text-h3--letter-spacing: -1px;
+  --text-h4: 24px;     --text-h4--line-height: 1.2;  --text-h4--letter-spacing: -1px;
+  --text-h5: 20px;     --text-h5--line-height: 1.2;  --text-h5--letter-spacing: -0.5px;
+  --text-body: 18px;   --text-body--line-height: 1.5;
+  --text-body-lg: 24px;--text-body-lg--line-height: 1.4;
+  --text-nav: 18px;    --text-nav--line-height: 1.12;
+}

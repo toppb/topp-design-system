@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Topp Brocales — Design System Demo</title>
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500&family=Geist:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Container */
+    .container {
+      width: 100%; max-width: var(--container-max);
+      margin-inline: auto; padding-inline: var(--container-px);
+    }
+    @media (min-width: 768px)  { .container { padding-inline: var(--container-px-md); } }
+    @media (min-width: 1024px) { .container { padding-inline: var(--container-px-lg); } }
+
+    /* Nav */
+    .nav { position: sticky; top: 0; background: rgba(255,255,255,0.7); backdrop-filter: blur(12px); z-index: 40; }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding-block: var(--spacing-md); }
+    .wordmark { font-family: var(--font-display); font-weight: 500; font-size: 14px; line-height: 1.12; color: var(--ink); text-decoration: none; }
+    .wordmark span { display: block; }
+    .nav-links { display: flex; align-items: center; gap: var(--spacing-md); }
+    .nav-link { font-family: var(--font-display); font-weight: 500; font-size: var(--text-nav); color: var(--ink); text-decoration: none; padding: 12px 24px; border-radius: var(--radius-pill); }
+    .nav-link:hover { color: var(--green); }
+    @media (max-width: 767px) { .nav-link { display: none; } }
+
+    /* Button */
+    .btn { display: inline-flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 500; border-radius: var(--radius-pill); line-height: 1.12; white-space: nowrap; transition: background-color 200ms, color 200ms; text-decoration: none; border: 0; cursor: pointer; }
+    .btn-md { font-size: 14px; padding: 10px 20px; }
+    .btn-lg { font-size: var(--text-nav); padding: 12px 24px; }
+    .btn-primary { background: var(--green); color: var(--paper); }
+    .btn-primary:hover { background: var(--green-hover); }
+    .btn-secondary { border: 2px solid var(--green); color: var(--green); background: transparent; }
+    .btn-secondary:hover { background: var(--green); color: var(--paper); }
+    .btn-secondary-inverse { border: 2px solid var(--paper); color: var(--paper); background: transparent; }
+    .btn-secondary-inverse:hover { background: var(--paper); color: var(--ink); }
+
+    /* Section */
+    .section { padding-block: var(--spacing-4xl); }
+    .section-hero { padding-block: var(--spacing-6xl); }
+
+    /* Project card */
+    .card { position: relative; overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 1280/480; background: linear-gradient(135deg, #1a3d2e, #006342); }
+    .card-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.35); }
+    .card-content { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding-inline: var(--spacing-4xl); gap: var(--spacing-xl); }
+    .card-logo { font-family: var(--font-display); font-weight: 500; font-size: var(--text-h3); letter-spacing: var(--text-h3-ls); color: var(--paper); }
+    .card-title { font-family: var(--font-display); font-weight: 500; font-size: var(--text-h3); letter-spacing: var(--text-h3-ls); color: var(--paper); text-align: right; max-width: 420px; margin: 0; }
+    @media (max-width: 767px) {
+      .card { aspect-ratio: 4/3; }
+      .card-content { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: var(--spacing-lg); gap: var(--spacing-xs); }
+      .card-title { text-align: left; font-size: var(--text-h4); }
+      .card-logo { font-size: var(--text-h4); }
+    }
+
+    /* Inverse section */
+    .inverse { background: var(--ink); color: var(--paper); }
+
+    /* Swatches */
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--spacing-md); }
+    .swatch { border-radius: var(--radius-card); padding: var(--spacing-md); border: 1px solid var(--muted); }
+    .swatch-chip { height: 80px; border-radius: 8px; margin-bottom: var(--spacing-2xs); }
+    .swatch code { font-family: var(--font-body); font-size: 14px; color: var(--muted); }
+
+    .stack-md > * + * { margin-top: var(--spacing-md); }
+    .stack-lg > * + * { margin-top: var(--spacing-lg); }
+    .row { display: flex; gap: var(--spacing-md); flex-wrap: wrap; align-items: center; }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="wordmark" href="#"><span>Topp</span><span>Brocales</span><span>Designer</span></a>
+      <nav class="nav-links">
+        <a class="nav-link" href="#">Work</a>
+        <a class="nav-link" href="#">About</a>
+        <a class="btn btn-primary btn-lg" href="#cta">Let&rsquo;s work together</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container section-hero">
+      <h1 style="max-width: 12ch; margin: 0;">A design system, ink on paper.</h1>
+      <p style="font-size: var(--text-body-lg); line-height: var(--text-body-lg-lh); max-width: 50ch; margin-top: var(--spacing-md);">
+        The visual language behind toppbrocales.com, extracted as portable tokens, components, and rules. Hand it to Claude and get UIs that feel like the portfolio.
+      </p>
+      <div class="row" style="margin-top: var(--spacing-xl);">
+        <a class="btn btn-primary btn-lg" href="#">View on GitHub</a>
+        <a class="btn btn-secondary btn-lg" href="#">Read the docs</a>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 style="margin: 0 0 var(--spacing-lg);">Colors</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-chip" style="background: var(--paper); border: 1px solid var(--muted);"></div><strong>Paper</strong><br/><code>#ffffff</code></div>
+        <div class="swatch"><div class="swatch-chip" style="background: var(--ink);"></div><strong>Ink</strong><br/><code>#000000</code></div>
+        <div class="swatch"><div class="swatch-chip" style="background: var(--green);"></div><strong>Green</strong><br/><code>#006342</code></div>
+        <div class="swatch"><div class="swatch-chip" style="background: var(--muted);"></div><strong>Muted</strong><br/><code>#a3a3a3</code></div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 style="margin: 0 0 var(--spacing-lg);">Type scale</h2>
+      <div class="stack-md">
+        <h1 style="margin: 0;">Heading 1 — 64/48px</h1>
+        <h2 style="margin: 0;">Heading 2 — 48/36px</h2>
+        <h3 style="margin: 0;">Heading 3 — 32/26px</h3>
+        <h4 style="margin: 0;">Heading 4 — 24px</h4>
+        <h5 style="margin: 0;">Heading 5 — 20px</h5>
+        <p style="font-size: var(--text-body-lg); line-height: var(--text-body-lg-lh); margin: 0;">Body large — 24px. Used for lead paragraphs.</p>
+        <p style="margin: 0;">Body — 18px. Geist Sans, regular. The default for everything else.</p>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 style="margin: 0 0 var(--spacing-lg);">Buttons</h2>
+      <div class="row">
+        <button class="btn btn-primary btn-lg">Primary — large</button>
+        <button class="btn btn-primary btn-md">Primary — medium</button>
+        <button class="btn btn-secondary btn-lg">Secondary — large</button>
+        <button class="btn btn-secondary btn-md">Secondary — medium</button>
+      </div>
+    </section>
+
+    <section class="inverse">
+      <div class="container section">
+        <h2 style="margin: 0 0 var(--spacing-lg);">Inverse section</h2>
+        <p style="font-size: var(--text-body-lg); line-height: var(--text-body-lg-lh); max-width: 50ch; margin: 0 0 var(--spacing-xl);">Same system, flipped. Green still works as the accent. Use the inverse button on imagery and dark backgrounds.</p>
+        <div class="row">
+          <button class="btn btn-primary btn-lg">Primary</button>
+          <button class="btn btn-secondary-inverse btn-lg">Secondary inverse</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2 style="margin: 0 0 var(--spacing-lg);">Project card</h2>
+      <article class="card">
+        <div class="card-overlay"></div>
+        <div class="card-content">
+          <span class="card-logo">Client</span>
+          <h3 class="card-title">A case study about doing the simple thing well.</h3>
+        </div>
+      </article>
+    </section>
+
+    <section id="cta" class="container section-hero" style="text-align: center;">
+      <h2 style="margin: 0 0 var(--spacing-md);">Use this system</h2>
+      <p style="font-size: var(--text-body-lg); line-height: var(--text-body-lg-lh); max-width: 50ch; margin: 0 auto var(--spacing-xl);">Fork the repo, point Claude at <code>CLAUDE.md</code>, and ship.</p>
+      <a class="btn btn-primary btn-lg" href="#">Get it on GitHub</a>
+    </section>
+  </main>
+
+</body>
+</html>
